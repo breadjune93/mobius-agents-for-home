@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>에이전트 Alpha - 로그인</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<!--    <link rel="stylesheet" href="/css/pylon.css">-->
+    <link rel="stylesheet" href="/css/form.css">
+</head>
+<body>
+    <div class="form-container">
+        <!-- Theme Toggle Button -->
+        <div class="theme-toggle-container">
+            <button class="theme-toggle" id="themeToggle">
+                <div class="theme-toggle-slider">
+                    <span class="theme-icon theme-icon-dark">🌙</span>
+                    <span class="theme-icon theme-icon-light">☀️</span>
+                </div>
+            </button>
+        </div>
+
+        <div class="form-card">
+            <div class="form-header">
+                <h1 class="form-logo">
+                    <img src="../images/mobius-nox.gif" alt="infinity" class="login-gif-icon" />
+                </h1>
+                <img src="../images/mobius-logo.png" alt="mobius-logo" style="height: 95px" />
+                <p class="form-description">나만의 에이전트와 프로젝트를 완성하세요.</p>
+            </div>
+
+            <form name="form-login" class="form-area">
+                <div class="error-message" id="errorMessage"></div>
+                
+                <div class="form-group">
+                    <label for="user_code" class="form-label">유저 코드</label>
+                    <input type="text"
+                           id="user_code"
+                           name="user_code"
+                           class="form-input"
+                           placeholder="코드를 입력하세요"
+                           required />
+                </div>
+
+                <button type="submit" class="submit-button" id="loginButton">
+                    <span id="loginButtonText">로그인</span>
+                    <div class="loading-spinner" id="loginSpinner" style="display: none;"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/common/theme-toggle.js"></script>
+    <script src="/js/common/api.js"></script>
+    <script>
+        const loginForm = document.querySelector("form[name=form-login]");
+        const loginButton = document.getElementById('loginButton');
+        const loginButtonText = document.getElementById('loginButtonText');
+        const loginSpinner = document.getElementById('loginSpinner');
+        const errorMessage = document.getElementById('errorMessage');
+        const loginGifIcon = document.querySelector('.login-gif-icon');
+
+        // 테마 변경 시 GIF 아이콘도 업데이트
+        document.addEventListener('themeChanged', (e) => {
+            if (loginGifIcon) {
+                console.log("theme: ", e.detail.theme);
+                loginGifIcon.src = e.detail.theme === 'white' ? '../image/mobius-lux.gif' : '../image/mobius-nox.gif';
+            }
+        });
+
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(loginForm);
+            const data = Object.fromEntries(formData.entries());
+
+            isCompleted(false)
+
+            try {
+                const response = await window.api.post('/api/v1/auth/login', data);
+                const body = await response.body;
+                if (response.status) {
+                    window.api.setToken(body['access_token']);
+                    location.href = "/nexus";
+                } else {
+                    showError(body.detail || '계정이 일치하지 않습니다.');
+                }
+            } catch (error) {
+                console.log(error);
+                showError(error.detail || '서버에 연결할 수 없습니다. 잠시 후 다시 시도해주세요.');
+            } finally {
+                isCompleted(true)
+            }
+        });
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+
+        function isCompleted(flag) {
+            loginButton.disabled = !flag;
+            loginButtonText.textContent = !flag ? "로그인 중..." : "로그인";
+            loginSpinner.style.display = !flag ? "inline-block" : "none";
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !loginButton.disabled) {
+                loginForm.dispatchEvent(new Event('submit'));
+            }
+        });
+    </script>
+</body>
+</html>

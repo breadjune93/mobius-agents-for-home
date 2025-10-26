@@ -1,0 +1,423 @@
+@import "root.css";
+
+.form-container {
+    min-width: 375px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--dark-600);
+    padding: 2rem;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 3rem;
+    background-color: var(--dark-500);
+    border: 1px solid var(--dark-300);
+    box-shadow: 0 10px 25px var(--shadow);
+    border-radius: 1rem;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.form-logo {
+    width: 160px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.form-logo img {
+    height: 120px;
+    object-fit: contain;
+}
+
+.form-title {
+    font-size: 1rem;
+    color: var(--light-600);
+}
+
+.form-description {
+    font-size: 1rem;
+    color: var(--light-600);
+}
+
+.form-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--light-300);
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--dark-600);
+    border: 1px solid var(--dark-400);
+    color: var(--light-300);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+    border-color: var(--brand-base);
+    box-shadow: 0 0 0 3px var(--brand-shadow);
+}
+
+.form-input::placeholder {
+    color: var(--light-700);
+}
+
+/* Select specific styles */
+select.form-input {
+    padding-right: 2.5rem;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239CA3AF' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25rem 1.25rem;
+    cursor: pointer;
+}
+
+select.form-input:focus {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236d5de8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+}
+
+select.form-input option {
+    background-color: var(--dark-500);
+    color: var(--light-300);
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 0.25rem;
+}
+
+.form-help {
+    color: var(--dark-100);
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    background-color: var(--brand-base);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.submit-button:hover {
+    background-color: var(--brand-deep);
+}
+
+.submit-button:disabled {
+    background-color: var(--dark-300);
+    cursor: not-allowed;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--dark-300);
+}
+
+.form-footer p {
+    font-size: 0.875rem;
+    color: var(--light-500);
+}
+
+.forgot-password {
+    color: var(--brand-base);
+    text-decoration: none;
+    font-weight: 300;
+}
+
+.forgot-password:hover {
+    color: var(--brand-light);
+    text-decoration: underline;
+}
+
+.error-message {
+    background-color: var(--danger-dark);
+    border: 1px solid var(--danger-deep);
+    color: var(--light-500);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    display: none;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--dark-200);
+    border-radius: 50%;
+    border-top-color: var(--light-300);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* White Theme Styles */
+/*body.white-theme {*/
+/*    background-color: var(--light-500);*/
+/*}*/
+
+body.white-theme .form-container {
+    background-color: var(--light-300);
+}
+
+body.white-theme .form-card {
+    background-color: var(--light-100);
+    border: 1px solid var(--light-300);
+    box-shadow: 0 10px 25px var(--shadow);
+}
+
+body.white-theme .form-logo img {
+    content: url('../image/mobius-lux.gif');
+}
+
+body.white-theme .form-title {
+    color: var(--dark-200);
+}
+
+body.white-theme .form-label {
+    color: var(--dark-900);
+}
+
+body.white-theme .form-input {
+    background-color: var(--light-100);
+    border: 1px solid var(--dark-300);
+    color: var(--dark-600);
+}
+
+body.white-theme .form-input:focus {
+    border-color: var(--brand-dark);
+    box-shadow: 0 0 0 3px rgba(91, 77, 214, 0.15);
+}
+
+body.white-theme .form-input::placeholder {
+    color: var(--dark-200);
+}
+
+body.white-theme select.form-input {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+}
+
+body.white-theme select.form-input:focus {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%235b4dd6' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+}
+
+body.white-theme select.form-input option {
+    background-color: var(--light-100);
+    color: var(--dark-600);
+}
+
+body.white-theme .submit-button {
+    background-color: var(--brand-light);
+}
+
+body.white-theme .submit-button:hover {
+    background-color: var(--brand-base);
+}
+
+body.white-theme .submit-button:disabled {
+    background-color: var(--light-800);
+}
+
+body.white-theme .form-footer {
+    border-top: 1px solid var(--light-600);
+}
+
+body.white-theme .form-footer p {
+    color: var(--dark-300);
+}
+
+body.white-theme .forgot-password {
+    color: var(--brand-deep);
+}
+
+body.white-theme .forgot-password:hover {
+    color: var(--brand-dark);
+}
+
+body.white-theme .error-message {
+    background-color: var(--danger-dark);
+    border: 1px solid var(--danger-deep);
+    color: var(--danger-base);
+}
+
+/* Theme Toggle - White Theme */
+body.white-theme .theme-toggle {
+    background-color: var(--light-400);
+}
+
+body.white-theme .theme-toggle:hover {
+    background-color: var(--light-500);
+}
+
+body.white-theme .theme-toggle-slider {
+    transform: translateX(30px);
+    background-color: var(--brand-base);
+}
+
+body.white-theme .theme-icon-dark {
+    opacity: 0;
+}
+
+body.white-theme .theme-icon-light {
+    opacity: 1;
+    color: var(--light-100);
+}
+
+/* Radio Group Styles */
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--light-600);
+    padding: 8px 0;
+}
+
+.radio-custom {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--dark-300);
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.radio-label input[type="radio"] {
+    display: none;
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom {
+    border-color: var(--brand-deep);
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--brand-deep);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.radio-text {
+    color: var(--light-300);
+}
+
+.radio-label:hover .radio-custom {
+    border-color: var(--brand-deep);
+}
+
+.radio-label:hover .radio-text {
+    color: var(--light-100);
+}
+
+/* White Theme Radio Styles */
+body.white-theme .radio-label {
+    color: #6c757d;
+}
+
+body.white-theme .radio-custom {
+    border-color: #ced4da;
+}
+
+body.white-theme .radio-label input[type="radio"]:checked + .radio-custom {
+    border-color: #5b4dd6;
+}
+
+body.white-theme .radio-text {
+    color: #495057;
+}
+
+body.white-theme .radio-label:hover .radio-text {
+    color: #212529;
+}
+
+/* Form help text */
+.form-help {
+    color: #a8aaae;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}
+
+body.white-theme .form-help {
+    color: #6c757d;
+}
+
+/* Success message */
+.success-message {
+    background-color: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: #86efac;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    display: none;
+}
+
+body.white-theme .success-message {
+    background-color: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #22c55e;
+}
+
+/* Smooth transitions for theme switching */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
